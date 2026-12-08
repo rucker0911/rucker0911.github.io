@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import { useInView } from '../hooks/useInView'
 import { PROFILE_JOBS, PROFILE_PROJECTS } from '../lib/profile'
 import { barPosition, formatPeriod, yearsBetween } from '../lib/timeline'
 import { useMediaQuery } from '../hooks/useMediaQuery'
@@ -10,7 +11,10 @@ const GROUPS = PROFILE_JOBS.map((job) => ({
   rows: PROFILE_PROJECTS.filter((project) => project.job === job.id),
 }))
 
+const BY_START = [...PROFILE_PROJECTS].sort((a, b) => a.start.localeCompare(b.start)).map((project) => project.id)
+
 export default function Timeline() {
+  const [ref, inView] = useInView()
   const [currentId, setCurrentId] = useState('signalctl')
   const narrow = useMediaQuery('(max-width: 600px)')
   const now = new Date()
@@ -18,7 +22,7 @@ export default function Timeline() {
   const current = GROUPS.flatMap((group) => group.rows).find((row) => row.id === currentId)
 
   return (
-    <div className="panel timeline" style={{ '--years': years.length }}>
+    <div ref={ref} className={`panel timeline${inView ? ' is-seen' : ''}`} style={{ '--years': years.length }}>
       <div className="timeline__row timeline__axis" aria-hidden="true">
         <span />
         <span className="timeline__years">
@@ -46,7 +50,7 @@ export default function Timeline() {
                   <span className="timeline__track">
                     <span
                       className={`timeline__bar${row.end ? '' : ' is-ongoing'}`}
-                      style={{ left: `${left}%`, width: `${width}%` }}
+                      style={{ left: `${left}%`, width: `${width}%`, '--order': BY_START.indexOf(row.id) }}
                     />
                   </span>
                 </button>

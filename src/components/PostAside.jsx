@@ -4,7 +4,7 @@ import { getAllPosts, getTags } from '../lib/posts'
 import TableOfContents from './TableOfContents'
 import './PostAside.css'
 
-const RECENT_LIMIT = 5
+const RECENT_LIMIT = 3
 const TAG_LIMIT = 10
 
 export default function PostAside({ currentSlug, headings = [] }) {

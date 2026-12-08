@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
+import PageHead from '../components/PageHead'
 import PostListSection from '../components/PostListSection'
 import PostAside from '../components/PostAside'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -9,13 +10,12 @@ export default function PostsPage() {
   const tag = params.get('tag') ?? ''
 
   return (
-    <div className="with-aside">
-      <div>
-        <h1 className="page__title">文章</h1>
-        <p className="page__intro">技術與專案相關文章，可依分類或標籤篩選。</p>
+    <>
+      <PageHead title="文章" intro="技術與專案相關文章，可依分類或標籤篩選。" />
+      <div className="with-aside">
         <PostListSection key={tag} initialTag={tag} />
+        <PostAside />
       </div>
-      <PostAside />
-    </div>
+    </>
   )
 }

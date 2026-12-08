@@ -7,12 +7,11 @@
 
 .post-aside {
   position: sticky;
-  top: 24px;
+  top: 32px;
   display: grid;
   gap: 24px;
-  max-height: calc(100vh - 48px);
+  max-height: calc(100vh - 56px);
   overflow-y: auto;
-  margin-top: 40px;
   padding: 16px;
   background: var(--card);
   border: 1px solid var(--line);
@@ -90,5 +89,30 @@
 
   .toc-inline summary {
     cursor: pointer;
+  }
+}
+
+.toc {
+  position: relative;
+}
+
+.toc::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--top, 0);
+  width: 3px;
+  height: var(--height, 0);
+  background: var(--accent);
+  transition: top 0.2s ease-out, height 0.2s ease-out;
+}
+
+.toc a[aria-current] {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc::before {
+    transition: none;
   }
 }

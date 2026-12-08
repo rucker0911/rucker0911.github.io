@@ -1,7 +1,3 @@
-.home__posts {
-  margin-top: 24px;
-}
-
 .home__toolbar {
   display: grid;
   gap: 12px;
@@ -163,5 +159,7 @@
 
 .home__empty {
   background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
   padding: 16px;
 }

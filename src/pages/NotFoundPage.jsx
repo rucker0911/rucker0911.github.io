@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom'
+import PageHead from '../components/PageHead'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function NotFoundPage() {
   usePageMeta({ title: '404 找不到頁面' })
   return (
     <>
-      <h1 className="page__title">404</h1>
-      <p className="page__intro">找不到這個頁面。</p>
-      <p className="page__intro"><Link to="/" className="page__home">回首頁</Link></p>
+      <PageHead title="404" />
+      <div className="panel">
+        <p>找不到這個頁面。</p>
+        <p><Link to="/">回首頁</Link></p>
+      </div>
     </>
   )
 }

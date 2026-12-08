@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { PROFILE_NODES as NODES, PROFILE_PROJECTS } from '../lib/profile'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import ProjectDetail from './ProjectDetail'
+import NodeProjects from './NodeProjects'
 import './Topology.css'
 
 const LINKS = [
@@ -53,61 +54,109 @@ function tallPath(a, b) {
   return fromEdge ? `M170 ${trunk} V${y} H${side}` : `M${side} ${y} H170 V${trunk}`
 }
 
+function usesLink({ path }, [a, b]) {
+  const i = path.indexOf(a)
+  const j = path.indexOf(b)
+  return i >= 0 && j >= 0 && Math.abs(i - j) === 1
+}
+
 export default function Topology() {
-  const [current, setCurrent] = useState(() => SHOWN.find((project) => project.id === 'signalctl'))
+  const [project, setProject] = useState(() => SHOWN.find((item) => item.id === 'signalctl'))
+  const [nodeId, setNodeId] = useState(null)
   const narrow = useMediaQuery('(max-width: 1139px)')
   const layout = narrow ? TALL : WIDE
   const toPath = narrow ? tallPath : widePath
 
-  const isUsed = ([a, b]) => {
-    const i = current.path.indexOf(a)
-    const j = current.path.indexOf(b)
-    return i >= 0 && j >= 0 && Math.abs(i - j) === 1
-  }
-  const flowsBackward = ([a, b]) => current.path.indexOf(a) > current.path.indexOf(b)
+  const matches = nodeId ? SHOWN.filter((item) => item.path.includes(nodeId)) : []
+  const shown = nodeId ? matches : [project]
+  const isUsed = (link) => shown.some((item) => usesLink(item, link))
+  // 同一條線在不同專案的方向可能相反，所以反查元件時不顯示流向
   const wireClass = (link) => {
     if (!isUsed(link)) return 'topology__wire'
-    return `topology__wire is-on${flowsBackward(link) ? ' is-backward' : ''}`
+    if (nodeId) return 'topology__wire is-linked'
+    const backward = project.path.indexOf(link[0]) > project.path.indexOf(link[1])
+    return `topology__wire is-on${backward ? ' is-backward' : ''}`
+  }
+  const nodeClass = (id) => {
+    if (id === nodeId || (!nodeId && project.path.includes(id))) return 'topology__node is-on'
+    if (matches.some((item) => item.path.includes(id))) return 'topology__node is-related'
+    return 'topology__node'
   }
   const wires = [...LINKS].sort((a, b) => Number(isUsed(a)) - Number(isUsed(b)))
 
+  const pickProject = (item) => {
+    setProject(item)
+    setNodeId(null)
+  }
+  const toggleNode = (id) => setNodeId((current) => (current === id ? null : id))
+  const onNodeKey = (event, id) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    toggleNode(id)
+  }
+  const pickFromList = (item) => {
+    pickProject(item)
+    document.getElementById(`pick-${item.id}`).focus()
+  }
+
   return (
     <section className="panel topology" aria-label="專案與系統元件">
-      <p className="topology__hint">選一個專案，看它經過哪些元件</p>
+      <p className="topology__hint" role="status">
+        {nodeId
+          ? `「${NODES[nodeId][0]}」用在 ${matches.length} 個專案，清單在圖下方；再點一次取消`
+          : '點選專案看使用哪些元件，或點選元件查看相關專案'}
+      </p>
       <div className="topology__picks">
-        {SHOWN.map((project) => (
+        {SHOWN.map((item) => (
           <button
-            key={project.id}
+            key={item.id}
+            id={`pick-${item.id}`}
             type="button"
             className="topology__pick"
-            aria-pressed={project === current}
-            onClick={() => setCurrent(project)}
+            aria-pressed={!nodeId && item === project}
+            onClick={() => pickProject(item)}
           >
-            {project.name}
+            {item.name}
           </button>
         ))}
       </div>
       <svg
         className={`topology__graph${narrow ? ' topology__graph--tall' : ''}`}
         viewBox={layout.view}
-        role="img"
-        aria-label={`${current.name}經過：${current.path.map((id) => NODES[id][0]).join('、')}`}
+        role="group"
+        aria-label={nodeId ? '系統元件圖' : `${project.name}經過：${project.path.map((id) => NODES[id][0]).join('、')}`}
       >
         {wires.map(([a, b]) => (
           <path key={`${a}-${b}`} d={toPath(a, b)} className={wireClass([a, b])} />
         ))}
         {Object.entries(NODES).map(([id, [title, protocol]]) => {
           const [x, y] = layout.at[id]
+          const step = nodeId ? -1 : project.path.indexOf(id)
+          // 換專案時換 key，讓依序點亮的動畫重播
+          const run = nodeId ? 'still' : project.id
           return (
-            <g key={id} className={current.path.includes(id) ? 'topology__node is-on' : 'topology__node'}>
-              <rect x={x + 1} y={y + 1} width={layout.width - 2} height={NODE_HEIGHT - 2} rx="8" />
-              <text x={x + 14} y={y + 24} className="topology__title">{title}</text>
-              <text x={x + 14} y={y + 43} className="topology__protocol">{protocol}</text>
+            <g
+              key={id}
+              className={`${nodeClass(id)}${step >= 0 ? ' is-step' : ''}`}
+              style={step >= 0 ? { '--step': step } : undefined}
+              role="button"
+              tabIndex={0}
+              aria-pressed={id === nodeId}
+              aria-label={`${title}，找用到它的專案`}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => toggleNode(id)}
+              onKeyDown={(event) => onNodeKey(event, id)}
+            >
+              <rect key={`${run}-box`} x={x + 1} y={y + 1} width={layout.width - 2} height={NODE_HEIGHT - 2} rx="8" />
+              <text key={`${run}-title`} x={x + 14} y={y + 24} className="topology__title">{title}</text>
+              <text key={`${run}-protocol`} x={x + 14} y={y + 43} className="topology__protocol">{protocol}</text>
             </g>
           )
         })}
       </svg>
-      <ProjectDetail project={current} />
+      {nodeId
+        ? <NodeProjects title={NODES[nodeId][0]} projects={matches} onPick={pickFromList} />
+        : <ProjectDetail project={project} />}
     </section>
   )
 }

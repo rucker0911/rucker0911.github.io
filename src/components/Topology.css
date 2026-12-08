@@ -32,7 +32,7 @@
 }
 
 .topology__graph--tall {
-  max-width: 440px;
+  max-width: 380px;
   margin: 0 auto;
 }
 
@@ -88,4 +88,75 @@
 
 .topology__node.is-on text {
   fill: var(--on-accent);
+}
+
+.topology__node {
+  cursor: pointer;
+}
+
+.topology__node:hover rect {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.topology__node:focus-visible {
+  outline: none;
+}
+
+.topology__node:focus-visible rect {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.topology__node.is-related rect {
+  stroke: var(--accent);
+}
+
+.topology__wire.is-linked {
+  stroke: var(--accent);
+}
+
+.topology__matches {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.topology__match {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.topology__match:hover {
+  background: var(--tint);
+}
+
+.topology__summary {
+  display: block;
+  color: var(--soft);
+}
+
+.topology__node.is-step > * {
+  animation: node-arrive 0.2s ease-out both;
+  animation-delay: calc(var(--step) * 110ms);
+}
+
+.topology__node.is-step rect { --from: var(--card); }
+.topology__node.is-step .topology__title { --from: var(--ink); }
+.topology__node.is-step .topology__protocol { --from: var(--soft); }
+
+@keyframes node-arrive {
+  from { fill: var(--from); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topology__node.is-step > * {
+    animation: none;
+  }
 }

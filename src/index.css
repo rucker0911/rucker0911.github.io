@@ -224,8 +224,37 @@ button {
   overflow-wrap: anywhere;
 }
 
-.page__title + .panel {
-  margin-top: 24px;
+.page-head {
+  height: 160px;
+  padding-top: 40px;
+}
+
+.page-head .page__title {
+  margin-top: 0;
+}
+
+.content > .page-head + * {
+  margin-top: 0;
+}
+
+.content:not(.content--home) .page__intro {
+  text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .facts dd {
+    margin-bottom: 12px;
+  }
+
+  .facts > :last-child dd,
+  .facts > dd:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .scroll-top {
@@ -252,6 +281,11 @@ button {
   .content {
     padding: 0 16px 48px;
   }
+
+  .page-head {
+    height: 148px;
+    padding-top: 28px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -259,4 +293,8 @@ button {
   .content--home .page__intro {
     padding: 16px;
   }
+}
+
+.nowrap {
+  white-space: nowrap;
 }

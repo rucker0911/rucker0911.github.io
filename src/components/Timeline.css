@@ -97,3 +97,26 @@
     min-height: 0;
   }
 }
+
+.timeline__bar {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.timeline.is-seen .timeline__bar {
+  transform: none;
+  animation: bar-grow 0.5s ease-out both;
+  animation-delay: calc(var(--order) * 140ms);
+}
+
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline__bar,
+  .timeline.is-seen .timeline__bar {
+    transform: none;
+    animation: none;
+  }
+}

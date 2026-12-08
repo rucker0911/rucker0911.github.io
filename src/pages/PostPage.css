@@ -6,9 +6,7 @@
 }
 
 .post-page {
-  max-width: 44rem;
-  width: 100%;
-  margin: 32px auto 0;
+  min-width: 0;
   padding: 24px;
   background: var(--card);
   border: 1px solid var(--line);
@@ -17,17 +15,15 @@
 }
 
 .post-page__back {
-  background: none;
+  background: var(--card);
   border: 1px solid var(--line);
   padding: 4px 12px;
   font-size: 14px;
-  margin-bottom: 24px;
   border-radius: 8px;
 }
 
 .post-page__not-found {
   color: var(--soft);
-  margin-bottom: 16px;
 }
 
 .post-page__cover {
@@ -151,7 +147,7 @@
 
 .post-page__body h2,
 .post-page__body h3 {
-  scroll-margin-top: 16px;
+  scroll-margin-top: 36px;
 }
 
 .hljs-comment,

@@ -4,6 +4,8 @@ import { useParams, useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import rehypeHighlight from 'rehype-highlight'
 import PostAside from '../components/PostAside'
+import PageHead from '../components/PageHead'
+import ReadingProgress from '../components/ReadingProgress'
 import TableOfContents from '../components/TableOfContents'
 import { getPostBySlug } from '../lib/posts'
 import { getHeadings } from '../lib/toc'
@@ -37,51 +39,62 @@ export default function PostPage() {
     }
   }, [navigate])
 
+  const back = (
+    <PageHead>
+      <button type="button" className="post-page__back" onClick={handleBack}>← 返回</button>
+    </PageHead>
+  )
+
   if (!post) {
     return (
-      <div className="post-page">
-        <p className="post-page__not-found">找不到該文章</p>
-        <button type="button" className="post-page__back" onClick={handleBack}>← 返回</button>
-      </div>
+      <>
+        {back}
+        <div className="post-page">
+          <p className="post-page__not-found">找不到該文章</p>
+        </div>
+      </>
     )
   }
 
   return (
-    <div className="with-aside">
-      <article className="post-page">
-        <button type="button" className="post-page__back" onClick={handleBack}>← 返回</button>
-        {post.image && (
-          <div className="post-page__cover">
-            <img src={post.image} alt="" className="post-page__cover-img" decoding="async" loading="eager" />
+    <>
+      <ReadingProgress />
+      {back}
+      <div className="with-aside">
+        <article className="post-page">
+          {post.image && (
+            <div className="post-page__cover">
+              <img src={post.image} alt="" className="post-page__cover-img" decoding="async" loading="eager" />
+            </div>
+          )}
+          <header className="post-page__header">
+            <h1 className="post-page__title">{post.title}</h1>
+            <div className="post-page__meta">
+              {post.date && <span>{post.date}</span>}
+              {post.category && <span>{post.category}</span>}
+              {post.tags.length > 0 && (
+                <span className="post-page__tags">
+                  {post.tags.map((t) => (
+                    <span key={t} className="post-page__tag">{t}</span>
+                  ))}
+                </span>
+              )}
+            </div>
+          </header>
+          {headings.length > 0 && (
+            <details className="toc-inline" key={slug}>
+              <summary>目錄</summary>
+              <TableOfContents headings={headings} />
+            </details>
+          )}
+          <div className="post-page__body">
+            <ReactMarkdown rehypePlugins={[rehypeHighlight]} components={MARKDOWN_COMPONENTS}>
+              {post.body}
+            </ReactMarkdown>
           </div>
-        )}
-        <header className="post-page__header">
-          <h1 className="post-page__title">{post.title}</h1>
-          <div className="post-page__meta">
-            {post.date && <span>{post.date}</span>}
-            {post.category && <span>{post.category}</span>}
-            {post.tags.length > 0 && (
-              <span className="post-page__tags">
-                {post.tags.map((t) => (
-                  <span key={t} className="post-page__tag">{t}</span>
-                ))}
-              </span>
-            )}
-          </div>
-        </header>
-        {headings.length > 0 && (
-          <details className="toc-inline" key={slug}>
-            <summary>目錄</summary>
-            <TableOfContents headings={headings} />
-          </details>
-        )}
-        <div className="post-page__body">
-          <ReactMarkdown rehypePlugins={[rehypeHighlight]} components={MARKDOWN_COMPONENTS}>
-            {post.body}
-          </ReactMarkdown>
-        </div>
-      </article>
-      <PostAside currentSlug={slug} headings={headings} />
-    </div>
+        </article>
+        <PostAside currentSlug={slug} headings={headings} />
+      </div>
+    </>
   )
 }

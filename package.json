@@ -10,7 +10,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",
-    "test": "node --test src/lib/postListCategoryAccent.test.js"
+    "test": "node --test src/lib/*.test.js"
   },
   "dependencies": {
     "js-yaml": "^4.3.3",

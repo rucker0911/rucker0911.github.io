@@ -5,10 +5,19 @@
   z-index: -1;
   width: 100%;
   height: 232px;
+  overflow: hidden;
 }
 
 .content--home .backdrop {
   height: 320px;
+}
+
+.backdrop__art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  aspect-ratio: 2880 / 400;
 }
 
 .backdrop__stop1 { stop-color: var(--sky1); }
@@ -21,11 +30,6 @@
 .backdrop__m3 { fill: var(--hill3); }
 .backdrop__m4 { fill: var(--hill4); }
 
-.backdrop__sign {
-  stroke: #ccb07f;
-  stroke-width: 4;
-}
-
 @media (max-width: 860px) {
   .backdrop {
     height: 200px;
@@ -33,5 +37,10 @@
 
   .content--home .backdrop {
     height: 240px;
+  }
+
+  /* 手機上太陽會壓到標題文字 */
+  .backdrop__sun {
+    display: none;
   }
 }
