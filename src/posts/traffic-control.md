@@ -2,7 +2,7 @@
 title: "異質通訊協定整合實務：UDP、MQTT、Socket IO"
 date: "2026-03-31"
 category: "技術"
-tags: ["Python", "IoT", "UDP", "MQTT", "ZMQ", "PostgreSQL", "Asyncio", "HTTP", "Socket IO", "智慧交通", "號誌控制"]
+tags: ["Python", "IoT", "UDP", "MQTT", "ZMQ", "PostgreSQL", "Asyncio", "Flask", "Airflow", "HTTP", "Socket IO", "智慧交通", "號誌控制"]
 excerpt: "在號誌控制系統（2024.08 - 2026.03）中，整合 450 台以上路側設備的跨協定架構設計與實作經驗。"
 ---
 
@@ -19,3 +19,4 @@ excerpt: "在號誌控制系統（2024.08 - 2026.03）中，整合 450 台以上
 - **跨協定整合架構**：設計統一的資料轉換層與事件路由，將 UDP、HTTP、MQTT、Socket IO 等異質協定納入同一套處理流程。
 - **ZMQ + Asyncio**：以 **ZMQ** 與 **Asyncio** 實作高效能的多執行緒分組處理機制，實現跨設備、跨系統的即時資料流處理與指令派送。
 - **資料流與持久化**：整合資料流處理與資料持久化層，將即時資料流寫入 PostgreSQL，支援從邊緣設備到中心資料庫的端到端整合，並確保系統能即時回應且穩定運作。
+- **後端與排程**：號控後端以 **Flask** 開發，另使用 **Airflow**。

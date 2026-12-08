@@ -93,7 +93,7 @@ export const PROFILE_PROJECTS = [
     approach: '設計統一的資料轉換層與事件路由，用 ZMQ 與 Asyncio 分組處理，寫入 PostgreSQL',
     result: '串接 450 台以上路側設備，即時資料約每秒 2～3 筆',
     summary: '整合 450 台以上路側設備，從邊緣端到中心資料庫',
-    stack: ['Python', 'UDP', 'HTTP', 'MQTT', 'Socket IO', 'ZMQ', 'Asyncio', 'PostgreSQL'], path: ['signal', 'edge', 'db', 'web'], post: 'traffic-control',
+    stack: ['Python', 'UDP', 'HTTP', 'MQTT', 'Socket IO', 'ZMQ', 'Asyncio', 'Flask', 'Airflow', 'PostgreSQL'], path: ['signal', 'edge', 'db', 'web'], post: 'traffic-control',
   },
   {
     id: 'pedestrian', job: 'thi', name: '行人安全保護', start: '2023.10', end: '2024.04',
@@ -112,7 +112,7 @@ export const PROFILE_EDUCATION = {
 }
 
 export const PROFILE_SKILL_GROUPS = [
-  { name: '後端', items: ['Python', 'FastAPI', 'Asyncio', 'SQLAlchemy'] },
+  { name: '後端', items: ['Python', 'FastAPI', 'Flask', 'Airflow', 'Asyncio', 'SQLAlchemy'] },
   { name: '通訊協定', items: ['UDP', 'TCP', 'HTTP', 'MQTT', 'Socket IO', 'ZMQ', 'RS485'] },
   { name: '資料庫', items: ['PostgreSQL', 'SQL Server', 'Cosmos DB'] },
   { name: '影像處理', items: ['OCR', 'OpenCV'] },
