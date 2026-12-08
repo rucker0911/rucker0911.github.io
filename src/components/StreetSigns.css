@@ -8,14 +8,14 @@
   right: 24px;
   bottom: -24px;
   width: 165px;
-  height: 72px;
+  height: 94px;
   fill: var(--hill4);
   pointer-events: none;
 }
 
 @media (max-width: 1139px) {
   .street-ground {
-    height: 76px;
+    height: 98px;
   }
 
   .street {
@@ -74,5 +74,51 @@
   .street__lamp--green,
   .street__message:nth-of-type(1) {
     opacity: 1;
+  }
+}
+
+/* 週期和號誌燈相同：紅燈停在燈桿前，綠燈起步 */
+.street-car {
+  --stop: calc(100% - 226px);
+  position: absolute;
+  bottom: -24px;
+  left: var(--stop);
+  pointer-events: none;
+  animation: street-drive 12s linear infinite;
+}
+
+@keyframes street-drive {
+  0%, 3% {
+    left: var(--stop);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  17% { opacity: 1; }
+  23% {
+    left: calc(100% - 50px);
+    opacity: 0;
+  }
+  24% {
+    left: 0;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  29% { opacity: 1; }
+  62%, 100% {
+    left: var(--stop);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1139px) {
+  .street-car {
+    --stop: calc(100% - 214px);
+    bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .street-car {
+    display: none;
   }
 }

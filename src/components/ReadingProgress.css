@@ -5,7 +5,7 @@
   right: 0;
   z-index: 2;
   height: 24px;
-  background: var(--page);
+  background: var(--sky2);
   border-bottom: 1px solid var(--line);
   pointer-events: none;
   visibility: hidden;
@@ -19,7 +19,7 @@
   position: absolute;
   left: 0;
   bottom: 2px;
-  width: calc(var(--ratio) * (100% - 36px) + 4px);
+  width: calc(var(--ratio) * (100% - 52px) + 4px);
   height: 3px;
   background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 14px);
   animation: reading-flow 0.7s linear infinite;
@@ -28,19 +28,7 @@
 .reading-progress__car {
   position: absolute;
   bottom: 5px;
-  left: calc(var(--ratio) * (100% - 36px) + 2px);
-  width: 32px;
-  height: 16px;
-}
-
-.reading-progress__body { fill: var(--accent); }
-.reading-progress__window { fill: var(--page); }
-.reading-progress__light { fill: var(--sun); }
-
-.reading-progress__wheel {
-  fill: var(--page);
-  stroke: var(--ink);
-  stroke-width: 1.4;
+  left: calc(var(--ratio) * (100% - 52px) + 2px);
 }
 
 @keyframes reading-flow {

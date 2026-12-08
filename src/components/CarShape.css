@@ -1,0 +1,15 @@
+.car {
+  display: block;
+}
+
+.car__body { fill: #222126; }
+.car__window { fill: #ccb07f; }
+.car__headlight { fill: #f0dcae; }
+.car__taillight { fill: #c4857d; }
+.car__tyre { fill: #17161a; }
+.car__hub { fill: #55535b; }
+
+.car__beam {
+  fill: #ccb07f;
+  opacity: 0.22;
+}

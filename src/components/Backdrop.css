@@ -30,7 +30,72 @@
 .backdrop__m3 { fill: var(--hill3); }
 .backdrop__m4 { fill: var(--hill4); }
 
+.backdrop__star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.3;
+  animation: star-twinkle ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.5; }
+}
+
+.backdrop__cloud {
+  position: absolute;
+  fill: var(--ink);
+  animation: cloud-drift linear infinite;
+}
+
+.backdrop__cloud--near {
+  top: 20px;
+  width: 150px;
+  opacity: 0.11;
+  animation-duration: 80s;
+  animation-delay: -45s;
+}
+
+.backdrop__cloud--far {
+  top: 64px;
+  width: 96px;
+  opacity: 0.07;
+  animation-duration: 130s;
+  animation-delay: -35s;
+}
+
+@keyframes cloud-drift {
+  from { left: -160px; }
+  to { left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop__star {
+    animation: none;
+  }
+
+  .backdrop__cloud {
+    animation: none;
+  }
+
+  .backdrop__cloud--near { left: 56%; }
+  .backdrop__cloud--far { left: 24%; }
+}
+
 @media (max-width: 860px) {
+  .backdrop__star:nth-of-type(even) {
+    display: none;
+  }
+
+  .backdrop__cloud--near {
+    width: 110px;
+  }
+
+  .backdrop__cloud--far {
+    width: 72px;
+  }
+
   .backdrop {
     height: 200px;
   }
