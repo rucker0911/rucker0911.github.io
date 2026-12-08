@@ -7,6 +7,7 @@ import {
   VIEW_GRID,
   TAG_FILTER_DISPLAY_LIMIT,
 } from '../lib/postListConstants'
+import Icon from './icons/Icon'
 
 export default function PostListToolbar({
   search,
@@ -26,10 +27,7 @@ export default function PostListToolbar({
     <div className="home__toolbar">
       <div className="home__search-wrap">
         <span className="home__search-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.35-4.35" />
-          </svg>
+          <Icon name="search" />
         </span>
         <input
           type="search"
@@ -61,11 +59,7 @@ export default function PostListToolbar({
             aria-label="列表檢視"
             aria-pressed={viewMode === VIEW_LIST}
           >
-            <svg className="home__view-icon" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-              <rect x="1" y="1" width="22" height="3" rx="0.5" />
-              <rect x="1" y="6" width="22" height="3" rx="0.5" />
-              <rect x="1" y="11" width="22" height="3" rx="0.5" />
-            </svg>
+            <Icon name="list" />
           </button>
           <button
             type="button"
@@ -75,12 +69,7 @@ export default function PostListToolbar({
             aria-label="網格檢視"
             aria-pressed={viewMode === VIEW_GRID}
           >
-            <svg className="home__view-icon" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-              <rect x="1" y="1" width="10" height="6" rx="0.5" />
-              <rect x="13" y="1" width="10" height="6" rx="0.5" />
-              <rect x="1" y="9" width="10" height="6" rx="0.5" />
-              <rect x="13" y="9" width="10" height="6" rx="0.5" />
-            </svg>
+            <Icon name="grid" />
           </button>
         </div>
       </div>

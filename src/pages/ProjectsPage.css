@@ -1,0 +1,64 @@
+.projects {
+  display: grid;
+  gap: 16px;
+  max-width: 52rem;
+  margin-top: 48px;
+}
+
+.project h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.project__meta {
+  display: flex;
+  gap: 12px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.project__period {
+  font-size: 14px;
+}
+
+.project__case {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  gap: 4px 16px;
+  margin: 12px 0;
+}
+
+.project__case dt {
+  color: var(--accent);
+}
+
+.project__path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  list-style: none;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.project__path li {
+  display: flex;
+  align-items: center;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.project__path li + li::before {
+  content: '';
+  width: 20px;
+  margin: 0 8px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.project__stack {
+  color: var(--soft);
+  font-size: 14px;
+  margin-bottom: 8px;
+}

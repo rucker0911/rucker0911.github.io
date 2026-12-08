@@ -1,0 +1,91 @@
+.topology__hint {
+  color: var(--soft);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.topology__picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.topology__pick {
+  font-size: 14px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+
+.topology__pick[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.topology__graph {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.topology__graph--tall {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.topology__wire {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.topology__wire.is-on {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 10 4;
+  animation: topology-flow 0.7s linear infinite;
+}
+
+.topology__wire.is-on.is-backward {
+  animation-direction: reverse;
+}
+
+@keyframes topology-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topology__wire.is-on {
+    animation: none;
+  }
+}
+
+.topology__node rect {
+  fill: var(--card);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.topology__title {
+  fill: var(--ink);
+  font: 600 15px var(--sans);
+}
+
+.topology__protocol {
+  fill: var(--soft);
+  font: 13px var(--sans);
+}
+
+.topology__node.is-on rect {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.topology__node.is-on text {
+  fill: var(--on-accent);
+}

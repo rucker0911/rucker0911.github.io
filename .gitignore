@@ -24,3 +24,7 @@ node_modules
 *.sw?
 # ESLint
 .eslintcache
+
+.env
+.claude/
+public/third-party-licenses.txt

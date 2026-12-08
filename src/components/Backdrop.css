@@ -1,0 +1,37 @@
+.backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 232px;
+}
+
+.content--home .backdrop {
+  height: 320px;
+}
+
+.backdrop__stop1 { stop-color: var(--sky1); }
+.backdrop__stop2 { stop-color: var(--sky2); }
+.backdrop__stop3 { stop-color: var(--sky3); }
+.backdrop__stop4 { stop-color: var(--sky4); }
+.backdrop__sun { fill: var(--sun); }
+.backdrop__m1 { fill: var(--hill1); }
+.backdrop__m2 { fill: var(--hill2); }
+.backdrop__m3 { fill: var(--hill3); }
+.backdrop__m4 { fill: var(--hill4); }
+
+.backdrop__sign {
+  stroke: #ccb07f;
+  stroke-width: 4;
+}
+
+@media (max-width: 860px) {
+  .backdrop {
+    height: 200px;
+  }
+
+  .content--home .backdrop {
+    height: 240px;
+  }
+}

@@ -1,19 +1,19 @@
+/* eslint-disable react/prop-types */
 import { useState, useMemo } from 'react'
 import { getAllPosts, getCategories, getTags } from '../lib/posts'
 import { TAB_ALL, TAB_CATEGORY, TAB_TAG, VIEW_LIST, VIEW_GRID } from '../lib/postListConstants'
 import PostListToolbar from './PostListToolbar'
 import PostListCard from './PostListCard'
-import './PostListSection.css'
 
-export default function PostListSection() {
+export default function PostListSection({ initialTag = '' }) {
   const allPosts = useMemo(() => getAllPosts(), [])
   const categories = useMemo(() => getCategories(allPosts), [allPosts])
   const tags = useMemo(() => getTags(allPosts), [allPosts])
 
   const [search, setSearch] = useState('')
-  const [tab, setTab] = useState(TAB_ALL)
+  const [tab, setTab] = useState(initialTag ? TAB_TAG : TAB_ALL)
   const [categoryFilter, setCategoryFilter] = useState('')
-  const [tagFilter, setTagFilter] = useState('')
+  const [tagFilter, setTagFilter] = useState(initialTag)
   const [viewMode, setViewMode] = useState(VIEW_LIST)
 
   const filteredPosts = useMemo(() => {

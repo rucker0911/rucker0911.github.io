@@ -1,4 +1,4 @@
-import matter from 'gray-matter'
+import { parseFrontmatter } from './frontmatter'
 
 /**
  * @typedef {Object} BlogPost
@@ -40,95 +40,25 @@ function _normalizePostImage(raw) {
   return base.endsWith('/') ? `${base}${relativePath}` : `${base}/${relativePath}`
 }
 
-function _getRawContent(raw) {
-  if (typeof raw !== 'string') return ''
-  return raw.replace(/^\uFEFF/, '')
-}
-
-function _stripFrontmatter(str) {
-  if (!str || typeof str !== 'string') return str
-  const s = str.trimStart()
-  if (!s.startsWith('---')) return str
-  const DELIMITER = '\n---'
-  const end = s.indexOf(DELIMITER, 3)
-  return end !== -1 ? s.slice(end + DELIMITER.length).trimStart() : str
-}
-
-/**
- * 以 gray-matter 分離 data 與本文；失敗時保留全文為 body，再去除殘留 frontmatter。
- * @param {string} content
- * @returns {{ data: Record<string, unknown>, body: string }}
- */
-function _parseMatterBody(content) {
-  let data = {}
-  let body = content
-  try {
-    const parsed = matter(content)
-    data = parsed.data || {}
-    body = parsed.content ?? ''
-  } catch {
-    // gray-matter 解析失敗時降級保留全文，由 _stripFrontmatter 再次清除殘留 YAML
-    body = content
-  }
-  return { data, body: _stripFrontmatter(body) }
-}
-
-/**
- * 由 slug、matter data 與全文組出 {@link BlogPost} 欄位（tags/title 後備仍讀原始字串）。
- * @param {string} slug
- * @param {Record<string, unknown>} data
- * @param {string} body 已去除 front matter 的本文
- * @param {string} fullContent 原始檔案字串（供正則後備）
- * @returns {BlogPost}
- */
-function _buildBlogPost(slug, data, body, fullContent) {
-  const parsedTags = Array.isArray(data.tags) && data.tags.length > 0
-    ? data.tags
-    : _extractTagsFromRaw(fullContent)
-  const title =
-    String(data.title || _extractTitleFromRaw(fullContent) || _slugToTitle(slug)).trim()
-    || _slugToTitle(slug)
-  const date = data.date != null ? String(data.date) : ''
-  const image = _normalizePostImage(data.image)
-  return {
-    slug,
-    title,
-    date,
-    category: data.category ?? '',
-    tags: parsedTags,
-    excerpt: data.excerpt ?? '',
-    image,
-    body
-  }
-}
-
 /**
  * @param {string} path Vite glob 路徑
  * @param {unknown} raw 模組載入的原始字串
  * @returns {BlogPost|null}
  */
 function _parsePost(path, raw) {
-  const content = _getRawContent(raw)
-  if (!content.trim()) return null
-  const { data, body } = _parseMatterBody(content)
+  if (typeof raw !== 'string' || !raw.trim()) return null
+  const { data, body } = parseFrontmatter(raw)
   const slug = _slugFromPath(path)
-  return _buildBlogPost(slug, data, body, content)
-}
-
-function _extractTagsFromRaw(content) {
-  if (!content || typeof content !== 'string') return []
-  const match = content.match(/tags:\s*\[([^\]]*)\]/)
-  if (!match) return []
-  return match[1]
-    .split(',')
-    .map((s) => s.replace(/^["'\s]+|["'\s]+$/g, '').trim())
-    .filter(Boolean)
-}
-
-function _extractTitleFromRaw(content) {
-  if (!content || typeof content !== 'string') return ''
-  const match = content.match(/title:\s*["']([^"']*)["']/)
-  return match ? match[1].trim() : ''
+  return {
+    slug,
+    title: String(data.title || '').trim() || _slugToTitle(slug),
+    date: data.date != null ? String(data.date) : '',
+    category: data.category ?? '',
+    tags: Array.isArray(data.tags) ? data.tags : [],
+    excerpt: data.excerpt ?? '',
+    image: _normalizePostImage(data.image),
+    body
+  }
 }
 
 let _postsCache = null
@@ -166,8 +96,9 @@ export function getCategories(posts) {
   return [...set].sort()
 }
 
-/** @param {BlogPost[]} posts @returns {string[]} */
+/** 依使用次數由多到少 @param {BlogPost[]} posts @returns {string[]} */
 export function getTags(posts) {
-  const set = new Set(posts.flatMap((p) => p.tags).filter(Boolean))
-  return [...set].sort()
+  const counts = new Map()
+  for (const tag of posts.flatMap((p) => p.tags).filter(Boolean)) counts.set(tag, (counts.get(tag) ?? 0) + 1)
+  return [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b))
 }

@@ -1,48 +1,29 @@
-/* eslint-disable react/prop-types */
 import { useState, useEffect } from 'react'
-import { IconChevronUp } from './icons/LayoutIcons'
+import Icon from './icons/Icon'
 
-const SHOW_AFTER_PX = 240
+const SHOW_AFTER_PX = 600
 
-function _windowScrollTop() {
-  return window.scrollY || document.documentElement.scrollTop || 0
-}
-
-export default function ScrollToTopButton({ scrollRef }) {
+export default function ScrollToTopButton() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const el = scrollRef?.current
-    const update = () => {
-      const mainTop = el?.scrollTop ?? 0
-      const winTop = _windowScrollTop()
-      setVisible(mainTop > SHOW_AFTER_PX || winTop > SHOW_AFTER_PX)
-    }
+    const update = () => setVisible(window.scrollY > SHOW_AFTER_PX)
     update()
-    el?.addEventListener('scroll', update, { passive: true })
     window.addEventListener('scroll', update, { passive: true })
-    return () => {
-      el?.removeEventListener('scroll', update)
-      window.removeEventListener('scroll', update)
-    }
-  }, [scrollRef])
-
-  const handleClick = () => {
-    scrollRef?.current?.scrollTo({ top: 0, behavior: 'smooth' })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+    return () => window.removeEventListener('scroll', update)
+  }, [])
 
   if (!visible) return null
 
   return (
     <button
       type="button"
-      className="blog-layout__scroll-top"
-      onClick={handleClick}
+      className="scroll-top"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="回到置頂"
       title="回到置頂"
     >
-      <IconChevronUp />
+      <Icon name="up" />
     </button>
   )
 }
