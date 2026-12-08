@@ -9,6 +9,7 @@ lerna-debug.log*
 
 resume
 node_modules
+dist
 *.local
 .cursorrules
 
