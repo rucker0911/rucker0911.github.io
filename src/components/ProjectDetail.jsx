@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { Link } from 'react-router-dom'
-import { formatPeriod } from '../lib/timeline'
+import { formatPeriod, formatStack } from '../lib/timeline'
 
 export default function ProjectDetail({ project }) {
   return (
@@ -8,7 +8,7 @@ export default function ProjectDetail({ project }) {
       <strong>{project.name}</strong>
       <span className="project-detail__period">{formatPeriod(project)}</span>
       <p>{project.summary}</p>
-      {project.stack && <p>{project.stack.join(' / ')}</p>}
+      {project.stack && <p>{formatStack(project.stack)}</p>}
       {project.post && <Link to={`/post/${project.post}`} className="card-link">詳細閱讀</Link>}
     </div>
   )

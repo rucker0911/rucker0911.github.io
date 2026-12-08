@@ -31,10 +31,14 @@ export const PROFILE_NODES = {
   vision: ['AI 影像辨識', 'TCP / IPC'],
   signal: ['號誌控制器', 'UDP'],
   cms: ['CMS 看板', '顯示指令'],
-  edge: ['資料轉換層', 'ZMQ / Asyncio'],
-  db: ['資料庫', 'Postgres / MSSQL'],
-  api: ['API', 'FastAPI / HTTP'],
-  web: ['網頁介面', 'React / 驗收'],
+  devices: ['空調／讀取器／電池', '資料團隊匯入'],
+  edge: ['資料轉換層', 'ZMQ/MQTT/Socket IO'],
+  db: ['資料庫', 'PG / MSSQL / Cosmos'],
+  api: ['API', 'FastAPI / Azure AD'],
+  web: ['網頁介面', 'React'],
+  report: ['驗收報告', 'Word / JUnit'],
+  ocr: ['OCR 辨識', '先做角度校正'],
+  mask: ['影像遮罩', 'OpenCV'],
 }
 
 // path 是 PROFILE_NODES 的 key，依資料流向排列
@@ -45,7 +49,7 @@ export const PROFILE_PROJECTS = [
     approach: '全站巡覽與頁面健康檢查，比對畫面與 API 回應；瀏覽器層攔截未放行的寫入請求，不改動受測站台',
     result: '一個指令給出通過或失敗結論，單一系統有一百多個案例',
     summary: '一個指令巡覽後台、比對畫面與 API，產出截圖與 Word 驗證報告',
-    stack: ['TypeScript', 'Playwright', 'Docker', 'GitHub Actions'], path: ['api', 'web'], post: 'deployment-acceptance-automation',
+    stack: ['TypeScript', 'Playwright', 'Docker', 'GitHub Actions'], path: ['api', 'web', 'report'], post: 'deployment-acceptance-automation',
   },
   {
     id: 'monitor', job: 'cruxover', name: '路側設備監控平台', start: '2026.06', end: '2026.11',
@@ -53,7 +57,7 @@ export const PROFILE_PROJECTS = [
     approach: '主要開發後端 API、登入權限與告警判定，加入 async engine、短 TTL 快取與 single-flight',
     result: '2026 年 11 月結案',
     summary: '監控總覽、三類設備報表、告警門檻與帳號權限的後端',
-    stack: ['FastAPI', 'SQL Server', 'Cosmos DB', 'Azure AD'], path: ['db', 'api', 'web'], post: 'device-monitoring-platform',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Asyncio', 'SQL Server', 'Cosmos DB', 'Azure AD', 'React', 'TypeScript', 'Docker', 'Kubernetes', 'nginx', 'JMeter'], path: ['devices', 'db', 'api', 'web'], post: 'device-monitoring-platform',
   },
   {
     id: 'greenway', job: 'thi', name: '自行車優先號誌', start: '2025.12', end: '2026.02',
@@ -74,7 +78,7 @@ export const PROFILE_PROJECTS = [
     problem: '不同轉向角的圖片讓 OCR 座標與遮罩結果不穩',
     approach: '用統一資料結構串接 OCR 與 OpenCV，辨識前做角度校正，以實驗設計權重判別圖片方向',
     summary: '串接 OCR 與 OpenCV，加上角度校正與方向判別',
-    stack: ['Python', 'OCR', 'OpenCV'], path: [], post: 'ocr-opencv-masking',
+    stack: ['Python', 'OCR', 'OpenCV'], path: ['ocr', 'mask'], post: 'ocr-opencv-masking',
   },
   {
     id: 'senior', job: 'thi', name: '敬老號誌觸動', start: '2025.06', end: '2025.08',
@@ -89,7 +93,7 @@ export const PROFILE_PROJECTS = [
     approach: '設計統一的資料轉換層與事件路由，用 ZMQ 與 Asyncio 分組處理，寫入 PostgreSQL',
     result: '串接 450 台以上路側設備，即時資料約每秒 2～3 筆',
     summary: '整合 450 台以上路側設備，從邊緣端到中心資料庫',
-    stack: ['Python', 'UDP', 'MQTT', 'PostgreSQL'], path: ['signal', 'edge', 'db', 'web'], post: 'traffic-control',
+    stack: ['Python', 'UDP', 'HTTP', 'MQTT', 'Socket IO', 'ZMQ', 'Asyncio', 'PostgreSQL'], path: ['signal', 'edge', 'db', 'web'], post: 'traffic-control',
   },
   {
     id: 'pedestrian', job: 'thi', name: '行人安全保護', start: '2023.10', end: '2024.04',
@@ -108,11 +112,11 @@ export const PROFILE_EDUCATION = {
 }
 
 export const PROFILE_SKILL_GROUPS = [
-  { name: '後端', items: ['Python', 'FastAPI', 'Flask', 'Asyncio', 'SQLAlchemy'] },
+  { name: '後端', items: ['Python', 'FastAPI', 'Asyncio', 'SQLAlchemy'] },
   { name: '通訊協定', items: ['UDP', 'TCP', 'HTTP', 'MQTT', 'Socket IO', 'ZMQ', 'RS485'] },
   { name: '資料庫', items: ['PostgreSQL', 'SQL Server', 'Cosmos DB'] },
-  { name: '資料與影像', items: ['pandas', 'Airflow', 'OpenCV', 'PaddleOCR', 'YOLO'] },
+  { name: '影像處理', items: ['OCR', 'OpenCV'] },
   { name: '前端', items: ['TypeScript', 'React'] },
-  { name: '測試', items: ['Playwright', 'JMeter', 'unittest', 'JUnit'] },
-  { name: '部署與維運', items: ['Docker', 'Kubernetes', 'nginx', 'GitHub Actions', 'Git'] },
+  { name: '測試', items: ['Playwright', 'JMeter'] },
+  { name: '部署與維運', items: ['Docker', 'Kubernetes', 'nginx', 'GitHub Actions'] },
 ]

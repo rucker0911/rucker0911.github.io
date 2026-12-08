@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { Link } from 'react-router-dom'
 import { PROFILE_JOBS, PROFILE_NODES } from '../lib/profile'
-import { formatPeriod } from '../lib/timeline'
+import { formatPeriod, formatStack } from '../lib/timeline'
 import { useInView } from '../hooks/useInView'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
@@ -34,7 +34,7 @@ export default function ProjectCard({ project }) {
           ))}
         </ol>
       )}
-      <p className="project__stack">{project.stack.join(' / ')}</p>
+      <p className="project__stack">{formatStack(project.stack)}</p>
       <Link to={`/post/${project.post}`} className="card-link" aria-label={`詳細閱讀：${project.name}`}>詳細閱讀</Link>
     </article>
   )

@@ -2,26 +2,35 @@ import { useState } from 'react'
 import { PROFILE_NODES as NODES, PROFILE_PROJECTS } from '../lib/profile'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import ProjectDetail from './ProjectDetail'
-import NodeProjects from './NodeProjects'
+import ProjectMatches from './ProjectMatches'
 import './Topology.css'
 
 const LINKS = [
   ['reader', 'edge'], ['vision', 'edge'], ['edge', 'signal'], ['edge', 'cms'],
   ['edge', 'db'], ['db', 'api'], ['api', 'web'], ['db', 'web'],
+  ['devices', 'db'], ['web', 'report'], ['ocr', 'mask'],
 ]
 
 const NODE_HEIGHT = 56
 
 const WIDE = {
-  view: '0 0 1040 330',
+  view: '0 0 1040 336',
   width: 180,
-  at: { reader: [0, 20], vision: [0, 100], signal: [0, 180], cms: [0, 260], edge: [290, 140], db: [575, 140], api: [860, 60], web: [860, 220] },
+  at: {
+    reader: [0, 20], vision: [0, 100], signal: [0, 180], cms: [0, 260],
+    devices: [575, 20], edge: [290, 140], db: [575, 140], ocr: [290, 260], mask: [575, 260],
+    api: [860, 20], web: [860, 140], report: [860, 260],
+  },
 }
 
 const TALL = {
-  view: '0 0 340 442',
+  view: '0 0 340 604',
   width: 160,
-  at: { reader: [0, 0], vision: [180, 0], signal: [0, 76], cms: [180, 76], edge: [90, 184], db: [90, 276], api: [0, 384], web: [180, 384] },
+  at: {
+    reader: [0, 0], vision: [180, 0], signal: [0, 76], cms: [180, 76],
+    edge: [0, 184], devices: [180, 184], db: [90, 276],
+    api: [0, 368], web: [180, 368], report: [180, 460], ocr: [0, 548], mask: [180, 548],
+  },
 }
 
 const SHOWN = PROFILE_PROJECTS.filter((project) => project.path.length > 0)
@@ -43,15 +52,22 @@ function widePath(a, b) {
 function tallPath(a, b) {
   const [ax, ay] = TALL.at[a]
   const [bx, by] = TALL.at[b]
+  const toSource = (a === 'edge' && by < ay) || (b === 'edge' && ay < by)
+  if (toSource) {
+    const fromEdge = a === 'edge'
+    const [dx, dy] = fromEdge ? [bx, by] : [ax, ay]
+    const side = dx < 170 ? dx + TALL.width : dx
+    const y = dy + NODE_HEIGHT / 2
+    const trunk = TALL.at.edge[1] + NODE_HEIGHT / 2
+    return fromEdge
+      ? `M${TALL.width} ${trunk} H170 V${y} H${side}`
+      : `M${side} ${y} H170 V${trunk} H${TALL.width}`
+  }
   if (ax === bx) return `M${ax + TALL.width / 2} ${ay + NODE_HEIGHT} V${by}`
   if (ay === by) return `M${ax + TALL.width} ${ay + NODE_HEIGHT / 2} H${bx}`
-  if (a === 'db') return `M${bx < ax ? 120 : 220} ${ay + NODE_HEIGHT} V${by}`
-  const fromEdge = a === 'edge'
-  const [dx, dy] = fromEdge ? [bx, by] : [ax, ay]
-  const side = dx < 170 ? dx + TALL.width : dx
-  const y = dy + NODE_HEIGHT / 2
-  const trunk = TALL.at.edge[1]
-  return fromEdge ? `M170 ${trunk} V${y} H${side}` : `M${side} ${y} H170 V${trunk}`
+  // 其餘都是進出資料庫的線，依另一端所在欄位走左側或右側
+  const otherX = a === 'db' ? bx : ax
+  return `M${otherX < TALL.at.db[0] ? 120 : 220} ${ay + NODE_HEIGHT} V${by}`
 }
 
 function usesLink({ path }, [a, b]) {
@@ -155,7 +171,7 @@ export default function Topology() {
         })}
       </svg>
       {nodeId
-        ? <NodeProjects title={NODES[nodeId][0]} projects={matches} onPick={pickFromList} />
+        ? <ProjectMatches title={NODES[nodeId][0]} projects={matches} onPick={pickFromList} />
         : <ProjectDetail project={project} />}
     </section>
   )

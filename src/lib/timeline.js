@@ -18,3 +18,8 @@ export function barPosition({ start, end }, years, now) {
   const last = end ? index(end) : (now.getFullYear() - years[0]) * 12 + now.getMonth()
   return { left: (first / total) * 100, width: ((last - first + 1) / total) * 100 }
 }
+
+/** 單一技術名稱內不換行 */
+export function formatStack(stack) {
+  return stack.map((item) => item.replaceAll(' ', ' ')).join(' / ')
+}
