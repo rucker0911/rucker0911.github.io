@@ -145,6 +145,46 @@
   overflow-wrap: normal;
 }
 
+.post-page__table {
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.post-page__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.post-page__table th,
+.post-page__table td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-page__table th {
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.post-page__table td {
+  color: var(--soft);
+  border-top: 1px solid var(--line);
+}
+
+.post-page__table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.post-page__table td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .post-page__body h2,
 .post-page__body h3 {
   scroll-margin-top: 36px;

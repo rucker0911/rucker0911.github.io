@@ -16,9 +16,11 @@ iframe 登入，是把登入頁（自家或第三方身分供應商）用 `<ifra
 
 ## 三種型態
 
-- **內嵌自家登入頁**：主站 iframe 嵌入同網域的登入表單。可行，但直接渲染表單就好。
-- **內嵌第三方登入頁**：網站 iframe 嵌入 Google 等身分供應商的登入頁。被供應商封鎖。
-- **隱藏 iframe 靜默認證**：看不見的 iframe 帶著既有 session 去換新 token。曾是 SSO 的標準做法，現在多半失效。
+| 型態 | 描述 | 現況 |
+|------|------|------|
+| 內嵌自家登入頁 | 主站 iframe 嵌入同網域的登入表單 | 可行，但直接渲染表單就好 |
+| 內嵌第三方登入頁 | 網站 iframe 嵌入 Google 等身分供應商的登入頁 | 被供應商封鎖 |
+| 隱藏 iframe 靜默認證 | 看不見的 iframe 帶著既有 session 去換新 token | 曾是 SSO 的標準做法，現在多半失效 |
 
 ## 原因一：Clickjacking
 
@@ -59,9 +61,11 @@ Content-Security-Policy: frame-ancestors 'self' https://trusted-partner.example;
 
 瀏覽器對第三方 Cookie 的處理也不一致：
 
-- **Safari**：預設封鎖第三方 Cookie。
-- **Firefox**：Total Cookie Protection，每個網站各用一份獨立的 Cookie 儲存，身分供應商的 session 無法跨站共用。
-- **Chrome**：預設不封鎖，但無痕模式或使用者自行設定時會封鎖。
+| 瀏覽器 | 預設行為 |
+|--------|----------|
+| Safari | 封鎖第三方 Cookie |
+| Firefox | Total Cookie Protection：每個網站各用一份獨立的 Cookie 儲存，身分供應商的 session 無法跨站共用 |
+| Chrome | 預設不封鎖，但無痕模式或使用者自行設定時會封鎖 |
 
 所以 iframe 裡的登入頁即使成功，session Cookie 也可能種不進去，下一個請求就像沒登入過。這不是安全政策，而是瀏覽器行為，而且使用者的設定會左右結果，不能當成功能的前提。
 
@@ -102,12 +106,13 @@ window.addEventListener('message', (event) => {
 
 ## 正確的做法
 
-- **整頁重導向（首選）**：整頁跳到身分供應商登入，帶 authorization code 回來（Authorization Code + PKCE）。適用絕大多數 Web 應用。
-- **Popup 視窗**：`window.open` 開登入頁，完成後以 `postMessage` 回主視窗。適用不想丟失主頁面狀態的單頁應用。
-- **內嵌自家表單**：同網域直接渲染表單。適用自建帳號體系。
-- **官方 SDK 按鈕**：Google Identity Services 等 SDK 渲染的登入按鈕。適用快速接社群登入。
+| 方案 | 流程 | 適用 |
+|------|------|------|
+| 整頁重導向（首選） | 整頁跳到身分供應商登入，帶 authorization code 回來（Authorization Code + PKCE） | 絕大多數 Web 應用 |
+| Popup 視窗 | `window.open` 開登入頁，完成後以 `postMessage` 回主視窗 | 不想丟失主頁面狀態的單頁應用 |
+| 內嵌自家表單 | 同網域直接渲染表單 | 自建帳號體系 |
+| 官方 SDK 按鈕 | Google Identity Services 等 SDK 渲染的登入按鈕 | 快速接社群登入 |
 
-補充：
 
 - Popup 是頂層視窗，Cookie 是第一方，沒有 iframe 的 Cookie 問題；代價是要處理彈出視窗攔截。
 - FedCM（Federated Credential Management）由瀏覽器原生介面處理聯合登入，設計目標是不依賴第三方 Cookie。
@@ -129,10 +134,12 @@ window.addEventListener('message', (event) => {
 
 ### 選對通道
 
-- **URL query string**：會進伺服器 log、proxy log、瀏覽器歷史與 `Referer`。只放不敏感的識別參數。
-- **URL fragment**：不會送到伺服器，但仍留在瀏覽器歷史。略好，仍不建議放敏感資料。
-- **`postMessage`**：不進 log，可指定目標來源。前端通道中最安全。
-- **後端對後端**：完全不經過瀏覽器。敏感資料的唯一正解。
+| 通道 | 特性 | 適合傳什麼 |
+|------|------|------------|
+| URL query string | 會進伺服器 log、proxy log、瀏覽器歷史與 `Referer` | 只放不敏感的識別參數 |
+| URL fragment | 不會送到伺服器，但仍留在瀏覽器歷史 | 略好，仍不建議放敏感資料 |
+| `postMessage` | 不進 log，可指定目標來源 | 前端通道中最安全 |
+| 後端對後端 | 完全不經過瀏覽器 | 敏感資料的唯一正解 |
 
 ### 傳「引用」，不傳「資料」
 
@@ -150,11 +157,11 @@ window.addEventListener('message', (event) => {
 - **絕不放**：密碼與密鑰、高敏感個資、內部資料庫主鍵（改用對外的不透明 ID）。
 - **JWT 是簽名不是加密**：base64 解開誰都讀得到，需要保密的欄位要不放，要不改用 JWE。
 
-必備的 claim：
-
-- `exp`：短命（數分鐘內），縮小外洩後的傷害窗口。
-- `aud`：綁定目標系統，防止 A 系統的 token 被拿去 B 系統用。
-- `iat` 與 `jti`：一次性使用，防止重放。
+| Claim | 作用 |
+|-------|------|
+| `exp` | 短命（數分鐘內），縮小外洩後的傷害窗口 |
+| `aud` | 綁定目標系統，防止 A 系統的 token 被拿去 B 系統用 |
+| `iat` + `jti` | 一次性使用，防止重放 |
 
 接收方要驗簽名、`exp`、`aud` 是自己，並用 `jti` 防重放，缺一項等於沒驗；權限以 token 聲明的範圍為上限，不因為「是合作系統來的」就放大。
 

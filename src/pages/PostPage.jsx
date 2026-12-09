@@ -3,6 +3,7 @@ import { useCallback, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import rehypeHighlight from 'rehype-highlight'
+import remarkGfm from 'remark-gfm'
 import PostAside from '../components/PostAside'
 import PageHead from '../components/PageHead'
 import ReadingProgress from '../components/ReadingProgress'
@@ -17,7 +18,16 @@ const anchored = (Tag) =>
     return <Tag id={`h-${node.position.start.line}`} {...props} />
   }
 
-const MARKDOWN_COMPONENTS = { h2: anchored('h2'), h3: anchored('h3') }
+// 窄螢幕時表格在容器內橫向捲動，不撐開版面
+function Table({ node, ...props }) {
+  return (
+    <div className="post-page__table" tabIndex={0} role="region" aria-label="表格，可左右捲動">
+      <table {...props} />
+    </div>
+  )
+}
+
+const MARKDOWN_COMPONENTS = { h2: anchored('h2'), h3: anchored('h3'), table: Table }
 
 export default function PostPage() {
   const { slug } = useParams()
@@ -88,7 +98,7 @@ export default function PostPage() {
             </details>
           )}
           <div className="post-page__body">
-            <ReactMarkdown rehypePlugins={[rehypeHighlight]} components={MARKDOWN_COMPONENTS}>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]} components={MARKDOWN_COMPONENTS}>
               {post.body}
             </ReactMarkdown>
           </div>
