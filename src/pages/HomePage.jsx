@@ -7,7 +7,7 @@ import { PROFILE_HEADLINE, PROFILE_INTRO } from '../lib/profile'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
-const LATEST_LIMIT = 3
+const LATEST_LIMIT = 5
 
 export default function HomePage() {
   usePageMeta()
