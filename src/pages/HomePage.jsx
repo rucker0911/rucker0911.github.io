@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom'
 import Topology from '../components/Topology'
 import StreetSigns from '../components/StreetSigns'
-import PostListCard from '../components/PostListCard'
-import { getAllPosts } from '../lib/posts'
-import { PROFILE_HEADLINE, PROFILE_INTRO } from '../lib/profile'
+import ProjectCard from '../components/ProjectCard'
+import { PROFILE_HEADLINE, PROFILE_INTRO, PROFILE_PROJECTS } from '../lib/profile'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
-const LATEST_LIMIT = 5
+const PROJECT_LIMIT = 4
 
 export default function HomePage() {
   usePageMeta()
@@ -30,13 +29,11 @@ export default function HomePage() {
       </p>
       {!narrow && street}
       <Topology />
-      <h2 className="page__heading">最新文章</h2>
-      <ul className="home__list">
-        {getAllPosts().slice(0, LATEST_LIMIT).map((post) => (
-          <PostListCard key={post.slug} post={post} />
-        ))}
-      </ul>
-      <p><Link to="/posts" className="page__more">看全部文章</Link></p>
+      <h2 className="page__heading">最近的專案</h2>
+      <div className="projects projects--home">
+        {PROFILE_PROJECTS.slice(0, PROJECT_LIMIT).map((project) => <ProjectCard key={project.id} project={project} />)}
+      </div>
+      <p><Link to="/projects" className="page__more">看全部專案</Link></p>
     </>
   )
 }

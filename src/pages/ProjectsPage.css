@@ -4,6 +4,14 @@
   margin-top: 48px;
 }
 
+.projects--home {
+  margin-top: 0;
+}
+
+.projects--home + p {
+  margin-top: 16px;
+}
+
 .project h2 {
   font-size: 20px;
   font-weight: 600;
