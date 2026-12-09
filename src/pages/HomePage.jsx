@@ -29,7 +29,7 @@ export default function HomePage() {
       </p>
       {!narrow && street}
       <Topology />
-      <h2 className="page__heading">最近的專案</h2>
+      <h2 className="page__heading">專案經歷</h2>
       <div className="projects projects--home">
         {PROFILE_PROJECTS.slice(0, PROJECT_LIMIT).map((project) => <ProjectCard key={project.id} project={project} />)}
       </div>
