@@ -33,7 +33,7 @@ export const PROFILE_NODES = {
   cms: ['CMS 看板', '顯示指令'],
   devices: ['空調／讀取器／電池', '資料團隊匯入'],
   edge: ['資料轉換層', 'ZMQ/MQTT/Socket IO'],
-  db: ['資料庫', 'PG / MSSQL / Cosmos'],
+  db: ['資料庫', 'PostgreSQL / MSSQL'],
   api: ['API', 'FastAPI / Azure AD'],
   web: ['網頁介面', 'React'],
   report: ['驗收報告', 'Word / JUnit'],
