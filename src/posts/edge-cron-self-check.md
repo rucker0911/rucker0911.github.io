@@ -58,8 +58,9 @@ def safe_execute(func, *args, **kwargs):
 回報狀態的版本直接用 shell 的 `[ -f 路徑 ]`，路徑裡帶萬用字元。符合的檔案有兩個以上時，`[` 會報錯，後面的 `||` 就把它當成「Log 異常」。我在 Docker 裡用兩個符合的檔案驗證：
 
 ```sh
-[ -f /t/log_D_* ] && echo 正常 \
-  || echo 異常
+[ -f /t/log_D_* ] \
+    && echo 正常 \
+    || echo 異常
 # unexpected operator
 # 異常
 ```
@@ -74,8 +75,12 @@ def safe_execute(func, *args, **kwargs):
 
 ```python
 disk_statuses = list(
-  executor.map(
-    lambda space: getSystemFreeSpace()))
+    executor.map(
+        lambda space: (
+            getSystemFreeSpace()
+        ),
+    )
+)
 ```
 
 `executor.map` 沒有傳入任何要迭代的東西。我在 Python 3.9 驗證：結果是空串列，函式被呼叫 0 次，也不會報錯。再往下看，`disk_statuses` 最後沒有被放進訊息，`getSystemFreeSpace` 又需要四個參數。所以磁碟剩餘空間的檢查**一次都沒有執行過**，而且完全沒有任何跡象。
@@ -88,7 +93,10 @@ disk_statuses = list(
 
 ```python
 response = requests.post(
-    url, headers=headers, data=data)
+    url,
+    headers=headers,
+    data=data,
+)
 return response
 ```
 
@@ -101,7 +109,9 @@ return response
 ```python
 if stderr.read():
     error_message = (
-        f"...", stderr.read().decode())
+        f"...",
+        stderr.read().decode(),
+    )
 ```
 
 `stderr.read()` 讀一次就清空了。我用 paramiko 的檔案物件驗證：第一次讀到內容，第二次得到空字串。所以校正時間失敗時，真正的錯誤原因會是空的，而且這個訊息只印出來，沒有推播。
